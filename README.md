@@ -66,37 +66,9 @@ If that prints version info, you are good to go.
 git clone https://github.com/YOUR_USERNAME/ffmpeg-command-gui.git
 cd ffmpeg-command-gui
 ```
-
-### 2) (Optional but recommended) Create a virtual environment
-
-#### Windows (PowerShell)
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-```
-
-#### Windows (cmd)
-```cmd
-python -m venv .venv
-.venv\Scripts\activate
-```
-
-#### macOS / Linux
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-### 3) Install dependencies
-This app uses Python standard library modules (`tkinter`, `subprocess`, `os`) so there are no third party Python packages required.
-
-```bash
-pip install -r requirements.txt
-```
-
 ---
 
-## ▶️ Run the App
+### 2) ▶️ Run the App
 
 From the repo root:
 
