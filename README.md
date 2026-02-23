@@ -27,7 +27,6 @@ This app makes it easy to run everyday FFMPEG workflows without memorizing comma
 
 ## 🖼️ Screenshots
 
-> Add your screenshots to the `images/` folder using the filenames below.
 
 ### Video to Images
 ![Video to Images](images/tab_1.png)
