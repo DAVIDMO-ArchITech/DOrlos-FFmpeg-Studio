@@ -2,7 +2,7 @@
 
 ## 2.0.0 (2026-12-13)
 
-A complete rewrite in C# / WPF with a modern Windows 11 look. Replaces the original Python/Tkinter app (still available in the [`v1.0-python`](https://github.com/DAVIDMO-ArchITech/FFMPEG_GUI/tree/v1.0-python) tag).
+A complete rewrite in C# / WPF with a modern Windows 11 look. Replaces the original Python/Tkinter app (still available in the [`v1.0-python`](https://github.com/DAVIDMO-ArchITech/DOrlos-FFmpeg-Studio/tree/v1.0-python) tag).
 
 ### New
 - **Convert & compress** with one-click presets: plays-everywhere 1080p, smaller H.265, change format only (instant), phone, smart TV, YouTube, vertical 9:16, square 1:1, WebM, 4K H.265, 720p, AV1, archive, ProRes, MP3/M4A/WAV/FLAC/Opus audio and animated GIF.

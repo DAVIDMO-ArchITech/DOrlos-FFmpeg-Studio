@@ -5,7 +5,7 @@ Set-Location $PSScriptRoot
 
 [xml]$proj = Get-Content .\src\FFmpegStudio.csproj
 $version = ($proj.Project.PropertyGroup | Where-Object { $_.Version } | Select-Object -First 1).Version
-$name = "DOrlo-FFmpeg-Studio-v$version-win-x64"
+$name = "DOrlos-FFmpeg-Studio-v$version-win-x64"
 
 Remove-Item .\publish, .\dist -Recurse -Force -ErrorAction SilentlyContinue
 

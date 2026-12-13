@@ -90,9 +90,9 @@
                     <MenuItem.Icon><TextBlock Style="{StaticResource Icon}" Text="&#xE72C;"/></MenuItem.Icon>
                 </MenuItem>
                 <Separator/>
-                <MenuItem Header="Ask a _question" Click="Link_Click" Tag="https://github.com/DAVIDMO-ArchITech/FFMPEG_GUI/discussions/categories/q-a"/>
-                <MenuItem Header="Report a _bug" Click="Link_Click" Tag="https://github.com/DAVIDMO-ArchITech/FFMPEG_GUI/issues/new/choose"/>
-                <MenuItem Header="Project _website" Click="Link_Click" Tag="https://github.com/DAVIDMO-ArchITech/FFMPEG_GUI"/>
+                <MenuItem Header="Ask a _question" Click="Link_Click" Tag="https://github.com/DAVIDMO-ArchITech/DOrlos-FFmpeg-Studio/discussions/categories/q-a"/>
+                <MenuItem Header="Report a _bug" Click="Link_Click" Tag="https://github.com/DAVIDMO-ArchITech/DOrlos-FFmpeg-Studio/issues/new/choose"/>
+                <MenuItem Header="Project _website" Click="Link_Click" Tag="https://github.com/DAVIDMO-ArchITech/DOrlos-FFmpeg-Studio"/>
                 <Separator/>
                 <MenuItem Header="_About" Click="About_Click"/>
             </MenuItem>

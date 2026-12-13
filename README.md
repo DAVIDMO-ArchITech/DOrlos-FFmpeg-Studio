@@ -8,10 +8,10 @@
 
 Drop in files, pick what you want to make, click Convert. All the power of FFmpeg, none of the command line.
 
-[![Download](https://img.shields.io/badge/Download-Windows%20x64-7C5CFF?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/DAVIDMO-ArchITech/FFMPEG_GUI/releases/latest)
+[![Download](https://img.shields.io/badge/Download-Windows%20x64-7C5CFF?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/DAVIDMO-ArchITech/DOrlos-FFmpeg-Studio/releases/latest)
 
-[![Latest release](https://img.shields.io/github/v/release/DAVIDMO-ArchITech/FFMPEG_GUI?color=3B82F6)](https://github.com/DAVIDMO-ArchITech/FFMPEG_GUI/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/DAVIDMO-ArchITech/FFMPEG_GUI/total?color=19A979)](https://github.com/DAVIDMO-ArchITech/FFMPEG_GUI/releases)
+[![Latest release](https://img.shields.io/github/v/release/DAVIDMO-ArchITech/DOrlos-FFmpeg-Studio?color=3B82F6)](https://github.com/DAVIDMO-ArchITech/DOrlos-FFmpeg-Studio/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/DAVIDMO-ArchITech/DOrlos-FFmpeg-Studio/total?color=19A979)](https://github.com/DAVIDMO-ArchITech/DOrlos-FFmpeg-Studio/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-6A717B)](LICENSE)
 ![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)
 
@@ -63,7 +63,7 @@ This app gives you the everyday jobs (**make it play everywhere, make it smaller
 </tr>
 <tr>
 <td width="50%"><img src="docs/images/light-theme.png" alt="Light theme"><br><sub><b>Light, dark</b> or match Windows.</sub></td>
-<td width="50%" valign="top"><br><b>Shortcuts</b><br><br><code>Ctrl+O</code> add files<br><code>Ctrl+Enter</code> convert<br>Drag files or folders anywhere on the window.<br><br>Files can also be opened from the command line:<br><code>DOrlo-FFmpeg-Studio.exe "C:\Videos\clip.mov"</code></td>
+<td width="50%" valign="top"><br><b>Shortcuts</b><br><br><code>Ctrl+O</code> add files<br><code>Ctrl+Enter</code> convert<br>Drag files or folders anywhere on the window.<br><br>Files can also be opened from the command line:<br><code>DOrlos-FFmpeg-Studio.exe "C:\Videos\clip.mov"</code></td>
 </tr>
 </table>
 
@@ -91,7 +91,7 @@ This app gives you the everyday jobs (**make it play everywhere, make it smaller
 
 ## Download and run
 
-1. Go to **[Releases](https://github.com/DAVIDMO-ArchITech/FFMPEG_GUI/releases/latest)** and download **`DOrlo-FFmpeg-Studio-…-win-x64.exe`**. A `.zip` of the same file is also there.
+1. Go to **[Releases](https://github.com/DAVIDMO-ArchITech/DOrlos-FFmpeg-Studio/releases/latest)** and download **`DOrlos-FFmpeg-Studio-…-win-x64.exe`**. A `.zip` of the same file is also there.
 2. Double-click it. There's nothing to install.
 3. If FFmpeg isn't on your PC yet, click **Download FFmpeg** in the window that appears (about 190 MB, one time).
 4. Drag in some videos, pick a preset and click **Convert**.
@@ -106,10 +106,10 @@ This is a one-person project, kept simple on purpose:
 
 | I want to… | Go here |
 |---|---|
-| Ask a question or get help | 💬 [Discussions → Q&A](https://github.com/DAVIDMO-ArchITech/FFMPEG_GUI/discussions/categories/q-a) |
-| Report a bug | 🐞 [Open a bug report](https://github.com/DAVIDMO-ArchITech/FFMPEG_GUI/issues/new?template=bug_report.yml) |
-| Suggest a feature | 💡 [Discussions → Ideas](https://github.com/DAVIDMO-ArchITech/FFMPEG_GUI/discussions/categories/ideas) |
-| Share a preset or show what you made | 🙌 [Discussions → Show and tell](https://github.com/DAVIDMO-ArchITech/FFMPEG_GUI/discussions/categories/show-and-tell) |
+| Ask a question or get help | 💬 [Discussions → Q&A](https://github.com/DAVIDMO-ArchITech/DOrlos-FFmpeg-Studio/discussions/categories/q-a) |
+| Report a bug | 🐞 [Open a bug report](https://github.com/DAVIDMO-ArchITech/DOrlos-FFmpeg-Studio/issues/new?template=bug_report.yml) |
+| Suggest a feature | 💡 [Discussions → Ideas](https://github.com/DAVIDMO-ArchITech/DOrlos-FFmpeg-Studio/discussions/categories/ideas) |
+| Share a preset or show what you made | 🙌 [Discussions → Show and tell](https://github.com/DAVIDMO-ArchITech/DOrlos-FFmpeg-Studio/discussions/categories/show-and-tell) |
 
 If a conversion fails, click the **log** button next to it in the Activity panel and paste that text into your question. It contains the exact command and error.
 
@@ -152,7 +152,7 @@ No telemetry, no accounts and no update checks. The only network request is the 
 
 ## Roadmap
 
-Ideas being considered (vote or suggest in [Ideas](https://github.com/DAVIDMO-ArchITech/FFMPEG_GUI/discussions/categories/ideas)):
+Ideas being considered (vote or suggest in [Ideas](https://github.com/DAVIDMO-ArchITech/DOrlos-FFmpeg-Studio/discussions/categories/ideas)):
 
 - [ ] Built-in preview player with visual trim handles
 - [ ] Before/after quality comparison
@@ -163,15 +163,15 @@ Ideas being considered (vote or suggest in [Ideas](https://github.com/DAVIDMO-Ar
 
 ## Version 1 (Python)
 
-The original Python/Tkinter version with four tabs (video to images, images to video, merge audio, reverse video) is kept in the [`v1.0-python`](https://github.com/DAVIDMO-ArchITech/FFMPEG_GUI/tree/v1.0-python) tag. Everything it did is in version 2, along with the ideas from its old wish list.
+The original Python/Tkinter version with four tabs (video to images, images to video, merge audio, reverse video) is kept in the [`v1.0-python`](https://github.com/DAVIDMO-ArchITech/DOrlos-FFmpeg-Studio/tree/v1.0-python) tag. Everything it did is in version 2, along with the ideas from its old wish list.
 
 ## Build from source
 
 You need the [.NET 11 SDK](https://dotnet.microsoft.com/download) (or Visual Studio 2026 with the .NET desktop workload).
 
 ```powershell
-git clone https://github.com/DAVIDMO-ArchITech/FFMPEG_GUI.git
-cd FFMPEG_GUI
+git clone https://github.com/DAVIDMO-ArchITech/DOrlos-FFmpeg-Studio.git
+cd DOrlos-FFmpeg-Studio
 dotnet run --project src     # run in debug
 .\publish.ps1                # build the single-file release into .\dist
 ```

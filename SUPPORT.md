@@ -1,8 +1,8 @@
 # Getting help
 
-- **Questions and how-to:** [Discussions → Q&A](https://github.com/DAVIDMO-ArchITech/FFMPEG_GUI/discussions/categories/q-a)
-- **Bugs:** [open a bug report](https://github.com/DAVIDMO-ArchITech/FFMPEG_GUI/issues/new?template=bug_report.yml)
-- **Feature ideas:** [Discussions → Ideas](https://github.com/DAVIDMO-ArchITech/FFMPEG_GUI/discussions/categories/ideas)
+- **Questions and how-to:** [Discussions → Q&A](https://github.com/DAVIDMO-ArchITech/DOrlos-FFmpeg-Studio/discussions/categories/q-a)
+- **Bugs:** [open a bug report](https://github.com/DAVIDMO-ArchITech/DOrlos-FFmpeg-Studio/issues/new?template=bug_report.yml)
+- **Feature ideas:** [Discussions → Ideas](https://github.com/DAVIDMO-ArchITech/DOrlos-FFmpeg-Studio/discussions/categories/ideas)
 
 Check the [FAQ in the README](README.md#faq) first. Most setup questions (FFmpeg download, SmartScreen, GPU) are answered there.
 
