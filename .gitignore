@@ -1,12 +1,12 @@
-# Python cache
-__pycache__/
-*.py[cod]
-*$py.class
+# .NET build output
+bin/
+obj/
+*.user
+.vs/
 
-# Virtual environments
-.venv/
-venv/
-env/
+# Release packaging
+publish/
+dist/
 
 # IDE / Editor
 .vscode/
@@ -19,9 +19,8 @@ Thumbs.db
 # Temporary files
 *.log
 *.tmp
-temp_ffmpeg_command.bat
 
-# Build / packaging
-build/
-dist/
-*.egg-info/
+# Legacy Python version (kept in the v1.0-python tag)
+__pycache__/
+*.py[cod]
+.venv/

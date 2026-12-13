@@ -1,0 +1,55 @@
+name: 🐞 Bug report
+description: Something doesn't work right
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this!
+        **Tip:** in the Activity panel, click the log button next to the failed job and paste its text below. It contains the FFmpeg command and error.
+        Please don't upload personal videos.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+      placeholder: I picked "Under 25 MB", clicked Convert and…
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Shown in Help → About, or in the file name you downloaded.
+      placeholder: "2.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Which part of the app?
+      options:
+        - Convert & compress
+        - Join videos
+        - Add audio to video
+        - Video to pictures
+        - Pictures to video
+        - FFmpeg setup / download
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: input
+    attributes:
+      label: Input file details
+      description: As shown in the file list, e.g. "3840×2160 · 60 fps · H.265 · 2:31 · 1.2 GB"
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and graphics card
+      placeholder: "e.g. Windows 11 24H2, NVIDIA RTX 3060"
+  - type: textarea
+    id: log
+    attributes:
+      label: Log (from the Activity panel)
+      render: text

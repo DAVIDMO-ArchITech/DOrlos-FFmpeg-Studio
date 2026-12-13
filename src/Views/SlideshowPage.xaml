@@ -1,0 +1,165 @@
+<UserControl x:Class="FFmpegStudio.Views.SlideshowPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:FFmpegStudio.ViewModels">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" MinWidth="380"/>
+            <ColumnDefinition Width="420"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid Margin="24,20,12,16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <StackPanel>
+                <TextBlock Text="Slideshow from pictures" Style="{StaticResource PageTitle}"/>
+                <TextBlock Style="{StaticResource PageSubtitle}" Text="Turn photos into a video with smooth fades, an optional slow zoom and background music."/>
+            </StackPanel>
+            <Grid Grid.Row="1" Margin="0,16,0,8">
+                <StackPanel Orientation="Horizontal">
+                    <Button Style="{StaticResource PrimaryButton}" Command="{Binding AddImagesCommand}" Padding="14,7">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE710;" FontSize="13"/>
+                            <TextBlock Text="Add pictures" Margin="8,0,0,0"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource SubtleButton}" Command="{Binding AddFolderCommand}" Margin="8,0,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE8B7;" FontSize="13"/>
+                            <TextBlock Text="Add folder" Margin="6,0,0,0"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource SubtleButton}" Command="{Binding SortByNameCommand}" ToolTip="Sort by file name (1, 2, 10…)">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE8CB;" FontSize="13"/>
+                            <TextBlock Text="Sort" Margin="6,0,0,0"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource SubtleButton}" Command="{Binding ClearCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE894;" FontSize="13"/>
+                            <TextBlock Text="Clear" Margin="6,0,0,0"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                <TextBlock Text="{Binding TotalText}" Style="{StaticResource Muted}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
+
+            <Border Grid.Row="2" Style="{StaticResource DropZone}" Visibility="{Binding HasImages, Converter={StaticResource InvBoolToVis}}">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <Border Width="84" Height="84" CornerRadius="42" Background="{StaticResource BrandSoftBrush}">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE91B;" FontSize="34" Foreground="{StaticResource BrandBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="Drop pictures or a whole folder" FontSize="18" FontWeight="SemiBold" Margin="0,16,0,0" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Drop an MP3 too and it becomes the soundtrack." Style="{StaticResource PageSubtitle}" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <ListBox Grid.Row="2" ItemsSource="{Binding Images}" SelectedItem="{Binding Selected}" Background="Transparent" BorderThickness="0"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled" Visibility="{Binding HasImages, Converter={StaticResource BoolToVis}}">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                        <Setter Property="Padding" Value="6"/>
+                        <Setter Property="Margin" Value="0,0,6,6"/>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+                <ListBox.ItemTemplate>
+                    <DataTemplate DataType="{x:Type vm:SlideItem}">
+                        <StackPanel Width="150">
+                            <Border Height="96" CornerRadius="6" Background="{DynamicResource SubtleFillColorTertiaryBrush}">
+                                <Grid>
+                                    <Border CornerRadius="6">
+                                        <Border.Background><ImageBrush ImageSource="{Binding Thumbnail}" Stretch="UniformToFill"/></Border.Background>
+                                    </Border>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="2">
+                                        <Button Style="{StaticResource SubtleButton}" Padding="4" Background="#A0000000" ToolTip="Move earlier"
+                                                Command="{Binding DataContext.MoveUpCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}">
+                                            <TextBlock Style="{StaticResource Icon}" Text="&#xE76B;" FontSize="10" Foreground="White"/>
+                                        </Button>
+                                        <Button Style="{StaticResource SubtleButton}" Padding="4" Background="#A0000000" Margin="2,0" ToolTip="Move later"
+                                                Command="{Binding DataContext.MoveDownCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}">
+                                            <TextBlock Style="{StaticResource Icon}" Text="&#xE76C;" FontSize="10" Foreground="White"/>
+                                        </Button>
+                                        <Button Style="{StaticResource SubtleButton}" Padding="4" Background="#A0000000" ToolTip="Remove"
+                                                Command="{Binding DataContext.RemoveCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}">
+                                            <TextBlock Style="{StaticResource Icon}" Text="&#xE711;" FontSize="10" Foreground="White"/>
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                            <TextBlock Text="{Binding FileName}" FontSize="11" Margin="2,4,0,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Padding="12,20,24,16">
+            <StackPanel>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Video" FontWeight="SemiBold" FontSize="14"/>
+                        <TextBlock Text="Shape and size" Style="{StaticResource FieldLabel}"/>
+                        <ComboBox ItemsSource="{x:Static vm:SlideshowViewModel.Sizes}" DisplayMemberPath="Label" SelectedValuePath="Value"
+                                  SelectedValue="{Binding Size}" HorizontalAlignment="Stretch"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0" IsEnabled="{Binding FitToMusic, Converter={StaticResource InvBool}}">
+                            <TextBox Width="60" Text="{Binding SecondsPerImage, UpdateSourceTrigger=PropertyChanged}"/>
+                            <TextBlock Text="seconds per picture" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                        </StackPanel>
+                        <TextBlock Text="Pictures with a different shape" Style="{StaticResource FieldLabel}"/>
+                        <RadioButton Content="Show the whole picture (black bars)" IsChecked="{Binding Fill, Converter={StaticResource InvBool}}" GroupName="Fit"/>
+                        <RadioButton Content="Fill the screen (crops the edges)" IsChecked="{Binding Fill}" GroupName="Fit"/>
+                        <CheckBox Content="Fade between pictures" IsChecked="{Binding Fades}" Margin="0,10,0,0"/>
+                        <CheckBox Content="Slow zoom (Ken Burns effect)" IsChecked="{Binding Zoom}" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,8,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Music (optional)" FontWeight="SemiBold" FontSize="14"/>
+                        <Grid Margin="0,8,0,0">
+                            <TextBlock Text="{Binding MusicName}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,150,0"
+                                       Visibility="{Binding HasMusic, Converter={StaticResource BoolToVis}}"/>
+                            <TextBlock Text="No music" Style="{StaticResource Muted}" VerticalAlignment="Center"
+                                       Visibility="{Binding HasMusic, Converter={StaticResource InvBoolToVis}}"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Content="Choose…" Command="{Binding BrowseMusicCommand}"/>
+                                <Button Style="{StaticResource SubtleButton}" Content="Remove" Command="{Binding RemoveMusicCommand}" Margin="4,0,0,0"
+                                        Visibility="{Binding HasMusic, Converter={StaticResource BoolToVis}}"/>
+                            </StackPanel>
+                        </Grid>
+                        <CheckBox Content="Time the pictures to fit the whole song" IsChecked="{Binding FitToMusic}" Margin="0,10,0,0"
+                                  IsEnabled="{Binding HasMusic}"/>
+                        <TextBlock Style="{StaticResource Muted}" Margin="0,6,0,0" Text="The music fades in and out and repeats if it's shorter than the slideshow."/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,8,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Save as" FontWeight="SemiBold" FontSize="14"/>
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox Text="{Binding OutputPath, UpdateSourceTrigger=LostFocus}"/>
+                            <Button Grid.Column="1" Content="Browse…" Margin="8,0,0,0" Command="{Binding BrowseOutputCommand}"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                <TextBlock Text="{Binding Message}" TextWrapping="Wrap" Margin="2,12,0,0" Foreground="{StaticResource BrandBrush}"
+                           Visibility="{Binding Message, Converter={StaticResource NotEmptyToVis}}"/>
+                <Button Style="{StaticResource PrimaryButton}" HorizontalAlignment="Right" Margin="0,12,0,0" Padding="26,11" Command="{Binding RunCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE714;" FontSize="14" VerticalAlignment="Center"/>
+                        <TextBlock Text="Make slideshow" Margin="10,0,0,0" FontSize="14"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

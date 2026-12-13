@@ -1,2 +1,0 @@
-# No third party dependencies required.
-# tkinter, subprocess, and os are part of the Python standard library.

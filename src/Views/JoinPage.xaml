@@ -1,0 +1,161 @@
+<UserControl x:Class="FFmpegStudio.Views.JoinPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:FFmpegStudio.ViewModels"
+             xmlns:m="clr-namespace:FFmpegStudio.Models">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" MinWidth="380"/>
+            <ColumnDefinition Width="420"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid Margin="24,20,12,16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <StackPanel>
+                <TextBlock Text="Join clips" Style="{StaticResource PageTitle}"/>
+                <TextBlock Style="{StaticResource PageSubtitle}" Text="Glue videos or songs together, one after another, in the order shown."/>
+            </StackPanel>
+            <Grid Grid.Row="1" Margin="0,16,0,8">
+                <StackPanel Orientation="Horizontal">
+                    <Button Style="{StaticResource PrimaryButton}" Command="{Binding AddFilesCommand}" Padding="14,7">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE710;" FontSize="13"/>
+                            <TextBlock Text="Add clips" Margin="8,0,0,0"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource SubtleButton}" Command="{Binding MoveUpCommand}" Margin="8,0,0,0" ToolTip="Move the selected clip up">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE74A;" FontSize="13"/>
+                            <TextBlock Text="Up" Margin="6,0,0,0"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource SubtleButton}" Command="{Binding MoveDownCommand}" ToolTip="Move the selected clip down">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE74B;" FontSize="13"/>
+                            <TextBlock Text="Down" Margin="6,0,0,0"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource SubtleButton}" Command="{Binding SortByNameCommand}" ToolTip="Sort by file name (1, 2, 10…)">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE8CB;" FontSize="13"/>
+                            <TextBlock Text="Sort" Margin="6,0,0,0"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource SubtleButton}" Command="{Binding ClearCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE894;" FontSize="13"/>
+                            <TextBlock Text="Clear" Margin="6,0,0,0"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                <TextBlock Text="{Binding TotalText}" Style="{StaticResource Muted}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
+
+            <Border Grid.Row="2" Style="{StaticResource DropZone}" Visibility="{Binding HasItems, Converter={StaticResource InvBoolToVis}}">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <Border Width="84" Height="84" CornerRadius="42" Background="{StaticResource BrandSoftBrush}">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE71B;" FontSize="34" Foreground="{StaticResource BrandBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="Drop the clips you want to join" FontSize="18" FontWeight="SemiBold" Margin="0,16,0,0" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Then drag the order with Up / Down. Matching clips join instantly." Style="{StaticResource PageSubtitle}" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <ListBox Grid.Row="2" ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}" Background="Transparent" BorderThickness="0"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled" Visibility="{Binding HasItems, Converter={StaticResource BoolToVis}}"
+                     AlternationCount="10000">
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        <Setter Property="Padding" Value="8"/>
+                        <Setter Property="Margin" Value="0,0,0,4"/>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+                <ListBox.ItemTemplate>
+                    <DataTemplate DataType="{x:Type m:MediaItem}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="28"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock VerticalAlignment="Center" FontWeight="SemiBold" Foreground="{StaticResource BrandBrush}"
+                                       Text="{Binding (ItemsControl.AlternationIndex), RelativeSource={RelativeSource AncestorType=ListBoxItem}, Converter={StaticResource PlusOne}}"/>
+                            <Border Grid.Column="1" Width="96" Height="54" CornerRadius="6" Background="{DynamicResource SubtleFillColorTertiaryBrush}">
+                                <Grid>
+                                    <TextBlock Style="{StaticResource Icon}" Text="{Binding Glyph}" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+                                    <Border CornerRadius="6" Visibility="{Binding Thumbnail, Converter={StaticResource NullToVis}}">
+                                        <Border.Background><ImageBrush ImageSource="{Binding Thumbnail}" Stretch="UniformToFill"/></Border.Background>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                            <StackPanel Grid.Column="2" Margin="12,0,8,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding FileName}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}"/>
+                                <TextBlock Text="{Binding Summary}" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Style="{StaticResource SubtleButton}" Padding="6" ToolTip="Move up"
+                                        Command="{Binding DataContext.MoveUpCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}">
+                                    <TextBlock Style="{StaticResource Icon}" Text="&#xE70E;" FontSize="11"/>
+                                </Button>
+                                <Button Style="{StaticResource SubtleButton}" Padding="6" ToolTip="Move down"
+                                        Command="{Binding DataContext.MoveDownCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}">
+                                    <TextBlock Style="{StaticResource Icon}" Text="&#xE70D;" FontSize="11"/>
+                                </Button>
+                                <Button Style="{StaticResource SubtleButton}" Padding="6" ToolTip="Remove"
+                                        Command="{Binding DataContext.RemoveCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}">
+                                    <TextBlock Style="{StaticResource Icon}" Text="&#xE711;" FontSize="11"/>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Padding="12,20,24,16">
+            <StackPanel>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="How it will be joined" FontWeight="SemiBold" FontSize="14"/>
+                        <TextBlock Text="{Binding ModeText}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                        <CheckBox Content="Always re-encode (fixes glitches between clips)" IsChecked="{Binding ForceReencode}" Margin="0,12,0,0"/>
+                        <TextBlock Text="Video size when re-encoding" Style="{StaticResource FieldLabel}"/>
+                        <ComboBox ItemsSource="{x:Static vm:JoinViewModel.Resolutions}" DisplayMemberPath="Label" SelectedValuePath="Value"
+                                  SelectedValue="{Binding Resolution}" HorizontalAlignment="Stretch"/>
+                        <TextBlock Style="{StaticResource Muted}" Margin="0,6,0,0"
+                                   Text="Clips with a different shape get black bars instead of being stretched. Clips without sound get silence."/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,8,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Save as" FontWeight="SemiBold" FontSize="14"/>
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox Text="{Binding OutputPath, UpdateSourceTrigger=LostFocus}"/>
+                            <Button Grid.Column="1" Content="Browse…" Margin="8,0,0,0" Command="{Binding BrowseOutputCommand}"/>
+                        </Grid>
+                        <TextBlock Style="{StaticResource Muted}" Margin="0,6,0,0" Text="Filled in for you next to the first clip."/>
+                    </StackPanel>
+                </Border>
+                <TextBlock Text="{Binding Message}" TextWrapping="Wrap" Margin="2,12,0,0" Foreground="{StaticResource BrandBrush}"
+                           Visibility="{Binding Message, Converter={StaticResource NotEmptyToVis}}"/>
+                <Button Style="{StaticResource PrimaryButton}" HorizontalAlignment="Right" Margin="0,12,0,0" Padding="26,11" Command="{Binding JoinCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE71B;" FontSize="14" VerticalAlignment="Center"/>
+                        <TextBlock Text="Join clips" Margin="10,0,0,0" FontSize="14"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
